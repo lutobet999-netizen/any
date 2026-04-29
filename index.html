@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Liquidity | Решение для Селлеров 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #05070a;
+            --accent-red: #ff4655;
+            --accent-cyan: #00f2fe;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 5px rgba(0, 242, 254, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 242, 254, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(0, 242, 254, 0.2); }
+        }
+
+        .animate-up { animation: fadeInUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+
+        section { padding: 100px 7%; max-width: 1400px; margin: 0 auto; }
+
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Header */
+        .hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-size: clamp(3rem, 7vw, 5rem); margin-bottom: 20px; }
+        .hero span { color: var(--accent-red); }
+        .hero p { max-width: 700px; color: var(--text-dim); font-size: 1.2rem; margin-bottom: 40px; }
+
+        /* Pain Points Block */
+        .pain-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .pain-card {
+            background: rgba(255, 70, 85, 0.05);
+            border: 1px solid rgba(255, 70, 85, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .pain-card:hover { background: rgba(255, 70, 85, 0.1); border-color: var(--accent-red); transform: scale(1.02); }
+        .pain-card i { color: var(--accent-red); font-size: 2.5rem; margin-bottom: 20px; }
+        .pain-card h3 { margin-bottom: 15px; color: #fff; }
+
+        /* Solution Block */
+        .solution-section { background: radial-gradient(circle at center, rgba(0, 242, 254, 0.05) 0%, transparent 70%); }
+        .solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 80px; }
+        .solution-item {
+            background: var(--glass);
+            border: var(--border);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            transition: 0.4s;
+        }
+        .solution-item:hover { border-color: var(--accent-cyan); box-shadow: 0 0 20px rgba(0, 242, 254, 0.1); }
+        .solution-icon { 
+            width: 60px; height: 60px; background: rgba(0, 242, 254, 0.1); 
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            color: var(--accent-cyan); font-size: 1.5rem; flex-shrink: 0;
+        }
+
+        /* Buttons */
+        .btn-pulse {
+            background: var(--accent-cyan);
+            color: #000;
+            padding: 20px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            display: inline-block;
+            animation: neonPulse 2s infinite;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-pulse:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        /* Roadmap/Steps */
+        .steps { display: flex; justify-content: space-between; margin-top: 60px; flex-wrap: wrap; gap: 20px; }
+        .step-box { flex: 1; min-width: 200px; text-align: center; }
+        .step-num { 
+            font-family: 'Orbitron'; font-size: 3rem; opacity: 0.1; display: block; margin-bottom: -30px;
+            transition: 0.3s;
+        }
+        .step-box:hover .step-num { opacity: 0.5; color: var(--accent-cyan); }
+
+        @media (max-width: 768px) {
+            .solution-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1 class="animate-up">ТВОЙ ТОВАР — <span>ЭТО ДЕНЬГИ</span></h1>
+        <p class="animate-up delay-1">Хватит смотреть, как остатки на складе WB/Ozon выжигают твой бюджет. Мы превращаем неликвид в оборотный капитал за 48 часов с помощью ИИ-арбитража.</p>
+        <div class="animate-up delay-2">
+            <a href="https://t.me/bell01230" target="_blank" class="btn-pulse">Освободить капитал в TG</a>
+        </div>
+    </section>
+
+    <!-- PAIN POINTS -->
+    <section id="pains">
+        <h2 style="text-align: center;" class="animate-up">Боли селлеров 2026</h2>
+        <div class="pain-container">
+            <div class="pain-card animate-up">
+                <i class="fas fa-biohazard"></i>
+                <h3>Складской паралич</h3>
+                <p>Плата за хранение (LTSB) съедает до 30% маржи ежемесячно. Вы платите за то, что товар просто лежит.</p>
+            </div>
+            <div class="pain-card animate-up delay-1">
+                <i class="fas fa-skull-crossbones"></i>
+                <h3>Алгоритмический бан</h3>
+                <p>Карточка упала в выдаче, а рекламные ставки выросли в 3 раза. Самовыкупы больше не работают, а органика мертва.</p>
+            </div>
+            <div class="pain-card animate-up delay-2">
+                <i class="fas fa-empty-set"></i>
+                <h3>Кассовый разрыв</h3>
+                <p>Деньги заморожены в "хвостах", и вам не на что закупать новую трендовую коллекцию к сезону.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section class="solution-section">
+        <div class="solution-grid">
+            <div class="animate-up">
+                <span style="color: var(--accent-cyan); font-weight: 700; letter-spacing: 3px;">SYSTEM SOLUTION</span>
+                <h2 style="font-size: 2.5rem; margin-top: 10px;">Как мы решаем <br>ваши проблемы</h2>
+                <p style="color: var(--text-dim); margin-top: 20px;">Мы не агентство по продвижению. Мы — технологический фонд, который берет на себя риски ваших остатков.</p>
+            </div>
+            <div>
+                <div class="solution-item animate-up delay-1">
+                    <div class="solution-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <div>
+                        <h3>Прямой выкуп (Buyout)</h3>
+                        <p>Оцениваем лот за 3 часа, выкупаем за 2 дня. Вы получаете кэш сразу и забываете о хранении.</p>
+                    </div>
+                </div>
+                <div class="solution-item animate-up delay-2">
+                    <div class="solution-icon"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <h3>ИИ-реанимация</h3>
+                        <p>Наши алгоритмы перехватывают управление кабинетом и "вымывают" сток через кросс-платформенный арбитраж.</p>
+                    </div>
+                </div>
+                <div class="solution-item animate-up" style="animation-delay: 0.6s;">
+                    <div class="solution-icon"><i class="fas fa-network-wired"></i></div>
+                    <div>
+                        <h3>Дистрибуция 360</h3>
+                        <p>Ваш товар уходит не только через МП, но и через нашу сеть закрытых байерских чатов и аукционов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEPS -->
+    <section>
+        <h2 style="text-align: center;">Всего 3 шага</h2>
+        <div class="steps">
+            <div class="step-box animate-up">
+                <span class="step-num">01</span>
+                <h3>Анализ</h3>
+                <p>Даете API-ключ или отчет. ИИ считает ликвидность за 180 секунд.</p>
+            </div>
+            <div class="step-box animate-up delay-1">
+                <span class="step-num">02</span>
+                <h3>Оффер</h3>
+                <p>Получаете предложение по выкупу или графику реализации.</p>
+            </div>
+            <div class="step-box animate-up delay-2">
+                <span class="step-num">03</span>
+                <h3>Выплата</h3>
+                <p>Подписываем договор, товар уходит с вашего баланса, деньги приходят на счет.</p>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 80px;">
+            <a href="https://t.me/bell01230" target="_blank" class="btn-pulse">Бесплатный аудит @bell01230</a>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 7%; border-top: var(--border); text-align: center; opacity: 0.5; font-size: 0.8rem;">
+        <p>© 2026 LIQUIDITY AI ENGINE | ТОЛЬКО ДЛЯ СЕЛЛЕРОВ WB / OZON / YANDEX</p>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.visibility = 'visible';
+                    entry.target.classList.add('animate-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-up').forEach(el => {
+            el.style.visibility = 'hidden';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
